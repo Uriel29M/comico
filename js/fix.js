@@ -68,7 +68,7 @@
     /* ---------- Qualidade coerente (atributos são 0-10) ---------- */
     ComicsManager._calculateIssueQuality = function (series, team) {
         const getEmp = id => Game.company.employees.find(e => e.id === id);
-        const stat = (emp, k) => emp && emp.stats ? clamp((emp.stats[k] || 0) * 10, 0, 100) : null;
+        const stat = (emp, k) => { if (!emp || !emp.stats) return null; const v = emp.stats[k] || 0; return clamp(v > 10 ? v : v * 10, 0, 100); }; // funcionários 0-99, diretor 0-10
         const writer = getEmp(team.writerId), artist = getEmp(team.artistId),
               inker = getEmp(team.inkerId), colorist = getEmp(team.coloristId),
               cover = getEmp(team.coverArtistId), editor = getEmp(team.editorId);
@@ -227,6 +227,7 @@
         const income = (c.monthIncome || 0) + passive;
         const expenses = salaries + upkeep + loanPay + (c.monthPrintCost || 0);
         c.money += passive - salaries - upkeep - loanPay;
+        salariesList.forEach(e => { e.monthsOwed = 0; }); // salário pago no fechamento, sem dívida dupla
         Game.log(`🧾 Fechamento do mês: receita ${BRL(income)} · salários ${BRL(salaries)} · sede ${BRL(upkeep)}${loanPay ? ' · empréstimo ' + BRL(loanPay) : ''} · impressão ${BRL(c.monthPrintCost || 0)} · ${c.monthEditions || 0} edições, ${(c.monthCopies || 0).toLocaleString('pt-BR')} cópias vendidas · Caixa ${BRL(c.money)}`);
         this.finances.history.unshift({ period: `${Game.time.month}/${Game.time.year}`, income, expenses,
             net: income - expenses, balanceAfter: c.money });
