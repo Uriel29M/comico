@@ -1,0 +1,444 @@
+/* =====================================================
+   RESET & ESTILOS GERAIS
+===================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121214;
+    color: #e1e1e6;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* =====================================================
+   TOPO (HEADER)
+===================================================== */
+#topbar {
+    height: 60px;
+    background-color: #202024;
+    border-bottom: 1px solid #323238;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+#logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #00b37e;
+}
+
+#date {
+    font-size: 0.95rem;
+    color: #c4c4cc;
+}
+
+#controls button {
+    background-color: #29292e;
+    color: #e1e1e6;
+    border: 1px solid #323238;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: 5px;
+    transition: background 0.2s;
+}
+
+#controls button:hover {
+    background-color: #00b37e;
+    border-color: #00b37e;
+    color: #fff;
+}
+
+/* =====================================================
+   INTERFACE PRINCIPAL (LAYOUT DE 3 COLUNAS)
+===================================================== */
+#game {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 160px); /* Desconta o topo e o feed */
+    overflow: hidden;
+}
+
+/* MENU ESQUERDO */
+#menu {
+    width: 220px;
+    background-color: #202024;
+    border-right: 1px solid #323238;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 5px;
+    overflow-y: auto;
+}
+
+.menuButton {
+    background: transparent;
+    border: none;
+    color: #c4c4cc;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.menuButton:hover {
+    background-color: #29292e;
+    color: #00b37e;
+}
+
+/* ÁREA CENTRAL */
+#content {
+    flex: 1;
+    background-color: #121214;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#pageTitle {
+    font-size: 1.5rem;
+    color: #e1e1e6;
+    margin-bottom: 5px;
+}
+
+/* PAINEL DIREITO (ESTATÍSTICAS) */
+#statusPanel {
+    width: 240px;
+    background-color: #202024;
+    border-left: 1px solid #323238;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.statusBox {
+    background-color: #121214;
+    border: 1px solid #323238;
+    padding: 12px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: #8d8d99;
+}
+
+.statusBox strong {
+    font-size: 1.1rem;
+    color: #00b37e;
+}
+
+/* =====================================================
+   FEED DE NOTÍCIAS (RODAPÉ)
+===================================================== */
+#feed {
+    height: 100px;
+    background-color: #1a1a1e;
+    border-top: 1px solid #323238;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 20px;
+}
+
+#feedTitle {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #8d8d99;
+    margin-bottom: 4px;
+}
+
+#feedContent {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+}
+
+.feedItem {
+    color: #c4c4cc;
+    border-left: 2px solid #00b37e;
+    padding-left: 8px;
+}
+
+/* =====================================================
+   COMPONENTES UI (CARDS E TABELAS)
+===================================================== */
+.card {
+    background-color: #202024;
+    border: 1px solid #323238;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.cardTitle {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #e1e1e6;
+    margin-bottom: 8px;
+}
+
+.cardText {
+    font-size: 0.95rem;
+    color: #c4c4cc;
+    line-height: 1.4;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table td {
+    padding: 8px 0;
+    border-bottom: 1px solid #29292e;
+    font-size: 0.95rem;
+}
+
+table td:last-child {
+    text-align: right;
+    font-weight: bold;
+    color: #00b37e;
+}
+
+table th {
+    text-align: left;
+    padding: 8px 0;
+    border-bottom: 2px solid #323238;
+    font-size: 0.85rem;
+    color: #8d8d99;
+    text-transform: uppercase;
+}
+table th:last-child {
+    text-align: right;
+}
+
+/* =====================================================
+   MODAL
+===================================================== */
+.hidden {
+    display: none !important;
+}
+
+#modalBackground {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+#modal {
+    background-color: #202024;
+    border: 1px solid #323238;
+    border-radius: 8px;
+    width: 400px;
+    max-width: 90%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#modalHeader {
+    font-size: 1.2rem;
+    color: #e1e1e6;
+}
+
+#modalBody {
+    color: #c4c4cc;
+    font-size: 0.95rem;
+}
+
+#closeModal {
+    background-color: #29292e;
+    color: #e1e1e6;
+    border: 1px solid #323238;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    align-self: flex-end;
+}
+
+#closeModal:hover {
+    background-color: #00b37e;
+    border-color: #00b37e;
+}
+
+.modal-choice-button {
+    width: 100%;
+    padding: 10px;
+    background: #29292e;
+    border: 1px solid #323238;
+    color: #c4c4cc;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.modal-choice-button:hover {
+    background: #323238;
+    border-color: #00b37e;
+}
+
+.employee-relationships {
+    grid-column: span 2; /* Make it span both columns */
+    border-top: 1px solid #323238;
+    padding-top: 1rem;
+    font-size: 0.9rem;
+}
+.employee-relationships ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 5px;
+}
+.employee-relationships li {
+    color: #8d8d99;
+}
+.quality-breakdown {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #323238;
+    color: #8d8d99;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Estilos para a página de Concorrentes */
+.competitor-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.competitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #323238;
+    padding-bottom: 10px;
+    margin-bottom: 5px;
+}
+
+.competitor-header .cardTitle {
+    margin-bottom: 0;
+}
+
+.competitor-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 0.85rem;
+    color: #8d8d99;
+    gap: 2px;
+}
+
+.competitor-stats strong {
+    color: #c4c4cc;
+}
+
+.competitor-seals-container {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #29292e;
+}
+
+.competitor-seals-container h4 {
+    font-size: 0.9rem;
+    color: #8d8d99;
+    margin-bottom: 8px;
+}
+
+.competitor-seals-list {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.competitor-seals-list li {
+    background-color: #121214;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border-left: 3px solid #00b37e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.seal-name {
+    font-weight: bold;
+    color: #e1e1e6;
+}
+
+.seal-owner {
+    font-size: 0.8rem;
+    color: #8d8d99;
+}
+
+.no-seals-text {
+    font-style: italic;
+    color: #8d8d99;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+.quality-breakdown {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #323238;
+    color: #8d8d99;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   COMPONENTES DE BOTÃO
+===================================================== */
+.btn-action-primary {
+    padding: 6px 12px;
+    background: #00b37e;
+    border: none;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.btn-action-primary:hover:not(:disabled) {
+    background: #008f6a;
+}
+
+.btn-action-primary:disabled {
+    background-color: #29292e;
+    color: #8d8d99;
+    cursor: not-allowed;
+    opacity: 0.4; /* baixa opacidade */
+}
