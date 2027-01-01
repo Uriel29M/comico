@@ -140,12 +140,13 @@ const Game = {
     },
 
     init: function() {
+        const hadSave = !!localStorage.getItem("comico_save_v2");
         this.loadGame();
 
         // Initialize Database first to resolve dependencies
         if (typeof CompaniesDatabase !== 'undefined' && CompaniesDatabase.init) CompaniesDatabase.init();
         // Generate one random rival per country after loading predefined ones
-        if (typeof RivalGenerator !== 'undefined' && RivalGenerator.initializeRandomRivals) {
+        if (!hadSave && typeof RivalGenerator !== 'undefined' && RivalGenerator.initializeRandomRivals) {
             RivalGenerator.initializeRandomRivals();
         }
 
@@ -167,7 +168,7 @@ const Game = {
         // THEN initialize the UI
         UI.init();
         
-        this.log("🏢 Sua editora abriu as portas pela primeira vez. Boa sorte!");
+        if (!hadSave) this.log("🏢 Sua editora abriu as portas pela primeira vez. Boa sorte! Objetivo: Prestígio 60 e 25.000 fãs.");
     },
 
     getDaysInMonth: function(month, year) {

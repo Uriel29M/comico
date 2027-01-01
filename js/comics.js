@@ -519,8 +519,8 @@ const ComicsManager = {
 
         // 4. Selecionar Gênero, Formato, Periodicidade
         const randomGenre = ComicsManager.genres[Math.floor(Math.random() * ComicsManager.genres.length)];
-        const randomFormat = FormatData.formats[Math.floor(Math.random() * FormatData.formats.length)];
-        const randomPeriodicity = FormatData.periodicities[Math.floor(Math.random() * FormatData.periodicities.length)];
+        const randomFormat = FormatData.formats.filter(f=>['revista','manga','webcomic'].includes(f.id))[Math.floor(Math.random()*3)];
+        const randomPeriodicity = FormatData.periodicities.find(p=>p.id===(Math.random()<0.75?'monthly':'weekly'));
 
         // 5. Atribuir Equipe
         let team = {};
@@ -537,9 +537,11 @@ const ComicsManager = {
                 availableTeamMembers = availableTeamMembers.filter(e => e.id !== selected.id); // Remove para evitar duplicidade
                 return selected.id;
             }
-            // Fallback: if no specific role, just pick any available
+            // Fallback: escolhe quem tem o melhor atributo pra função, não qualquer um
             if (availableTeamMembers.length > 0) {
-                const selected = availableTeamMembers[Math.floor(Math.random() * availableTeamMembers.length)];
+                const statByRole = { writer:'escrita', penciller:'desenho', editor:'discipline', cover_artist:'desenho', 'arte-finalista':'desenho', colorist:'coloracao' };
+                const key = statByRole[roleFilter] || 'creativity';
+                const selected = [...availableTeamMembers].sort((a,b)=>((b.stats&&b.stats[key])||0)-((a.stats&&a.stats[key])||0))[0];
                 availableTeamMembers = availableTeamMembers.filter(e => e.id !== selected.id);
                 return selected.id;
             }
@@ -573,7 +575,7 @@ const ComicsManager = {
         }
 
         // 6. Gerar Título Aleatório
-        const randomTitle = `${randomCharacter.name}: ${randomGenre.name} Adventures`;
+        const randomTitle = `${randomCharacter.name}: Aventuras de ${randomGenre.name}`;
 
         // 7. Lançar a Série
         const success = this.launchNewSeries(

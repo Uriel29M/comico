@@ -85,7 +85,7 @@ const EmployeeManager = {
                 }
             }
             
-            experience = Math.floor(Math.random() * (age - 17));
+            experience = Math.max(0, Math.floor(Math.random() * Math.max(1, age - 17)));
 
             // --- Name, Gender, and Face Generation ---
             // This now expects NamesDatabase.getRandomName() to return an object: { name: "...", gender: "..." }

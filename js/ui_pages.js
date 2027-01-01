@@ -157,7 +157,7 @@ const UIPages = {
             if(title) title.innerHTML = "🏢 Editora";
             const c = Game.company;
             const currentStudio = StudioManager.getActiveStudioData();
-            const totalIssuesPublished = c.comics.length;
+            const totalIssuesPublished = (c.ongoingSeries||[]).reduce((a,x)=>a+((x.history&&x.history.length)||0),0);
 
             // Adiciona uma verificação de segurança para evitar erro se ValuationManager não existir.
             let valuation = { total: 0 }; // Valor padrão
@@ -178,7 +178,7 @@ const UIPages = {
                         <button id="btnSetCompanyLogo" style="padding: 6px 12px; cursor: pointer;">✏️ Mudar Logo</button>
                         <button id="btnRenameDirector" style="padding: 6px 12px; cursor: pointer;">✏️ Mudar Nome do Diretor</button>
                         <button id="btnSetDirectorPhoto" style="padding: 6px 12px; cursor: pointer;">🖼️ Definir Foto</button>
-                        <button id="btnHack" style="padding: 6px 12px; cursor: pointer; background-color: #8257e5; color: white; border: none; border-radius: 4px;">🤑 Hack</button>
+                        <button id="btnHack" style="padding: 6px 12px; cursor: pointer; background-color: #8257e5; color: white; border: none; border-radius: 4px;">Cheat (teste)</button>
                         <button id="btnDeleteSave" style="padding: 6px 12px; cursor: pointer; background-color: #f75a68; color: white; border: none; border-radius: 4px;">🗑️ Apagar Save</button>
                     </div>
                 </div>
@@ -957,7 +957,7 @@ const UIPages = {
                             </div>
                             <div class="employee-details" style="border-top: 1px solid #323238; margin-top: 15px; padding-top: 15px;">
                                 <div class="employee-stats">
-                                    <pre><code>Criatividade: ${cand.stats.creativity} / ${Math.min(99, (cand.stats.creativity || 0) + 20)}\nProdutividade: ${cand.stats.productivity} / ${Math.min(99, (cand.stats.productivity || 0) + 20)}\nDisciplina:   ${cand.stats.discipline} / ${Math.min(99, (cand.stats.discipline || 0) + 20)}\nLiderança:    ${cand.stats.leadership} / ${Math.min(99, (cand.stats.leadership || 0) + 20)}\nEgo:          ${cand.stats.ego} / ${Math.min(99, (cand.stats.ego || 0) + 20)}\nRelacionamento: ${cand.stats.relationship} / ${Math.min(99, (cand.stats.relationship || 0) + 20)}\nEscrita:      ${cand.stats.escrita || 0} / ${Math.min(99, (cand.stats.escrita || 0) + 20)}\nDesenho:      ${cand.stats.desenho || 0} / ${Math.min(99, (cand.stats.desenho || 0) + 20)}\nColoração:    ${cand.stats.coloracao || 0} / ${Math.min(99, (cand.stats.coloracao || 0) + 20)}\nFama:         ${cand.stats.fama || 0} / ${Math.min(99, (cand.stats.fama || 0) + 20)}</code></pre>
+                                    <pre><code>Criatividade: ${cand.stats.creativity} / 10\nProdutividade: ${cand.stats.productivity} / 10\nDisciplina:   ${cand.stats.discipline} / 10\nLiderança:    ${cand.stats.leadership} / 10\nEgo:          ${cand.stats.ego} / 10\nRelacionamento: ${cand.stats.relationship} / 10\nEscrita:      ${cand.stats.escrita || 0} / 10\nDesenho:      ${cand.stats.desenho || 0} / 10\nColoração:    ${cand.stats.coloracao || 0} / 10\nFama:         ${cand.stats.fama || 0} / 10</code></pre>
                                 </div>
                                 <div class="employee-info">
                                     <b>Personalidade:</b> ${trait.name}<br>
@@ -1140,16 +1140,16 @@ const UIPages = {
                                                 <div>
                                                     <b>Atributos:</b>
                                                     <div style="display: grid; grid-template-columns: 1fr; gap: 2px; font-size: 0.9em; margin-top: 4px; color: #c4c4cc;">
-                                                        <span>Criatividade: ${emp.stats.creativity}${!emp.isDirector && emp.baseStats ? ` / ${Math.min(99, (emp.baseStats.creativity || 0) + 20)}` : ''}</span>
-                                                        <span>Produtividade: ${emp.stats.productivity}${!emp.isDirector && emp.baseStats ? ` / ${Math.min(99, (emp.baseStats.productivity || 0) + 20)}` : ''}</span>
-                                                        <span>Disciplina: ${emp.stats.discipline}${!emp.isDirector && emp.baseStats ? ` / ${Math.min(99, (emp.baseStats.discipline || 0) + 20)}` : ''}</span>
-                                                        <span>Liderança: ${emp.stats.leadership}${!emp.isDirector && emp.baseStats ? ` / ${Math.min(99, (emp.baseStats.leadership || 0) + 20)}` : ''}</span>
-                                                        <span>Ego: ${emp.stats.ego}${!emp.isDirector && emp.baseStats ? ` / ${Math.min(99, (emp.baseStats.ego || 0) + 20)}` : ''}</span>
-                                                        <span>Relacionamento: ${emp.stats.relationship}${!emp.isDirector && emp.baseStats ? ` / ${Math.min(99, (emp.baseStats.relationship || 0) + 20)}` : ''}</span>
-                                                        <span style="margin-top: 5px; border-top: 1px solid #323238; padding-top: 5px;">Escrita: ${emp.stats.escrita || 0}${!emp.isDirector && emp.baseStats ? ` / ${Math.min(99, (emp.baseStats.escrita || 0) + 20)}` : ''}</span>
-                                                        <span>Desenho: ${emp.stats.desenho || 0}${!emp.isDirector && emp.baseStats ? ` / ${Math.min(99, (emp.baseStats.desenho || 0) + 20)}` : ''}</span>
-                                                        <span>Coloração: ${emp.stats.coloracao || 0}${!emp.isDirector && emp.baseStats ? ` / ${Math.min(99, (emp.baseStats.coloracao || 0) + 20)}` : ''}</span>
-                                                        <span>Fama: ${emp.stats.fama || 0}${!emp.isDirector && emp.baseStats ? ` / ${Math.min(99, (emp.baseStats.fama || 0) + 20)}` : ''}</span>
+                                                        <span>Criatividade: ${emp.stats.creativity}${!emp.isDirector && emp.baseStats ? ` / 10` : ''}</span>
+                                                        <span>Produtividade: ${emp.stats.productivity}${!emp.isDirector && emp.baseStats ? ` / 10` : ''}</span>
+                                                        <span>Disciplina: ${emp.stats.discipline}${!emp.isDirector && emp.baseStats ? ` / 10` : ''}</span>
+                                                        <span>Liderança: ${emp.stats.leadership}${!emp.isDirector && emp.baseStats ? ` / 10` : ''}</span>
+                                                        <span>Ego: ${emp.stats.ego}${!emp.isDirector && emp.baseStats ? ` / 10` : ''}</span>
+                                                        <span>Relacionamento: ${emp.stats.relationship}${!emp.isDirector && emp.baseStats ? ` / 10` : ''}</span>
+                                                        <span style="margin-top: 5px; border-top: 1px solid #323238; padding-top: 5px;">Escrita: ${emp.stats.escrita || 0}${!emp.isDirector && emp.baseStats ? ` / 10` : ''}</span>
+                                                        <span>Desenho: ${emp.stats.desenho || 0}${!emp.isDirector && emp.baseStats ? ` / 10` : ''}</span>
+                                                        <span>Coloração: ${emp.stats.coloracao || 0}${!emp.isDirector && emp.baseStats ? ` / 10` : ''}</span>
+                                                        <span>Fama: ${emp.stats.fama || 0}${!emp.isDirector && emp.baseStats ? ` / 10` : ''}</span>
                                                     </div>
                                                 </div>
                                                 <div class="employee-info" style="border-top: 1px solid #323238; padding-top: 10px; margin-top: 10px;">
@@ -1420,7 +1420,7 @@ const UIPages = {
                     <br>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                         <button id="btnOpenComicModal" style="padding: 8px 14px; cursor: pointer; background: #00b37e; border: none; color: #fff; border-radius: 4px; font-weight: bold;">🚀 Lançar Nova Série</button>
-                        <button id="btnOpenCommissionModal" style="padding: 8px 14px; cursor: pointer; background: #8257e5; border: none; color: #fff; border-radius: 4px; font-weight: bold;">🤝 Comissionar Série Externa</button>
+                        <button id="btnOpenCommissionModal" style="padding: 8px 14px; cursor: pointer; background: #8257e5; border: none; color: #fff; border-radius: 4px; font-weight: bold;">🤝 Encomendar Série Externa</button>
                         <button id="btnRandomComic" style="padding: 8px 14px; cursor: pointer; background: #29292e; border: 1px solid #323238; color: #fff; border-radius: 4px; font-weight: bold;">🎲 Equipe Lança Série Aleatória</button>
                     </div>
                 </div>
@@ -2055,16 +2055,16 @@ const UIPages = {
                                         <div>
                                             <b>Atributos:</b>
                                             <div style="display: grid; grid-template-columns: 1fr; gap: 2px; font-size: 0.9em; margin-top: 4px; color: #c4c4cc;">
-                                                <span>Criatividade: ${emp.stats.creativity} / ${Math.min(99, (emp.stats.creativity || 0) + 20)}</span>
-                                                <span>Produtividade: ${emp.stats.productivity} / ${Math.min(99, (emp.stats.productivity || 0) + 20)}</span>
-                                                <span>Disciplina: ${emp.stats.discipline} / ${Math.min(99, (emp.stats.discipline || 0) + 20)}</span>
-                                                <span>Liderança: ${emp.stats.leadership} / ${Math.min(99, (emp.stats.leadership || 0) + 20)}</span>
-                                                <span>Ego: ${emp.stats.ego} / ${Math.min(99, (emp.stats.ego || 0) + 20)}</span>
-                                                <span>Relacionamento: ${emp.stats.relationship} / ${Math.min(99, (emp.stats.relationship || 0) + 20)}</span>
-                                                <span style="margin-top: 5px; border-top: 1px solid #323238; padding-top: 5px;">Escrita: ${emp.stats.escrita || 0} / ${Math.min(99, (emp.stats.escrita || 0) + 20)}</span>
-                                                <span>Desenho: ${emp.stats.desenho || 0} / ${Math.min(99, (emp.stats.desenho || 0) + 20)}</span>
-                                                <span>Coloração: ${emp.stats.coloracao || 0} / ${Math.min(99, (emp.stats.coloracao || 0) + 20)}</span>
-                                                <span>Fama: ${emp.stats.fama || 0} / ${Math.min(99, (emp.stats.fama || 0) + 20)}</span>
+                                                <span>Criatividade: ${emp.stats.creativity} / 10</span>
+                                                <span>Produtividade: ${emp.stats.productivity} / 10</span>
+                                                <span>Disciplina: ${emp.stats.discipline} / 10</span>
+                                                <span>Liderança: ${emp.stats.leadership} / 10</span>
+                                                <span>Ego: ${emp.stats.ego} / 10</span>
+                                                <span>Relacionamento: ${emp.stats.relationship} / 10</span>
+                                                <span style="margin-top: 5px; border-top: 1px solid #323238; padding-top: 5px;">Escrita: ${emp.stats.escrita || 0} / 10</span>
+                                                <span>Desenho: ${emp.stats.desenho || 0} / 10</span>
+                                                <span>Coloração: ${emp.stats.coloracao || 0} / 10</span>
+                                                <span>Fama: ${emp.stats.fama || 0} / 10</span>
                                             </div>
                                         </div>
                                         <div>
@@ -2278,17 +2278,12 @@ const UIPages = {
         const format = ComicsManager.getFormatById(series.formatId);
 
         // Sugestão de tiragem inteligente
-        let suggestedPrintRun = 5000; // Padrão
-        if (lastIssue) {
-            // Se esgotou, sugere a demanda potencial. Se não, sugere as vendas da última edição + 10%.
-            suggestedPrintRun = lastIssue.isSoldOut ? (lastIssue.potentialSales || lastIssue.sales * 1.2) : lastIssue.sales * 1.1;
-        }
-        suggestedPrintRun = Math.max(1000, Math.ceil(suggestedPrintRun / 100) * 100); // Arredonda para cima
+        let suggestedPrintRun = ComicsManager.suggestedPrintRun ? ComicsManager.suggestedPrintRun(series) : 800;
 
         const modalHtml = `
             <div style="display: flex; flex-direction: column; gap: 10px;">
                 <p>Defina a tiragem para a edição <b>#${series.currentIssue + 1}</b> de "${series.baseTitle}".</p>
-                <p>O custo de impressão é de <b>R$ ${format.cost.toFixed(2)}</b> por cópia.</p>
+                <p>O custo de impressão é de <b>R$ ${format.cost.toFixed(2)}</b> por cópia. A banca repassa 55% do preço de capa. Produção: <b>${Math.min(Math.floor(series.production||0), ComicsManager.productionNeeded(series))}/${ComicsManager.productionNeeded(series)} dias</b>${(series.production||0) < ComicsManager.productionNeeded(series) ? " — publicar agora é apressado (qualidade -20%)" : " — edição pronta!"}.</p>
                 
                 <label>Quantidade para Imprimir (Tiragem):</label>
                 <input type="number" id="inputPrintRun" value="${suggestedPrintRun}" style="padding: 8px; background: #121214; border: 1px solid #323238; color: #fff; border-radius: 4px;">
@@ -2300,7 +2295,7 @@ const UIPages = {
 
         document.getElementById("btnConfirmPrintRun").onclick = () => {
             const printRun = document.getElementById("inputPrintRun").value;
-            if (ComicsManager.publishPlayerIssue(seriesId, printRun)) {
+            if (ComicsManager.publishPlayerIssue(seriesId, printRun, {rush:true})) {
                 UI.closeModal();
             }
         };
@@ -2397,7 +2392,7 @@ const UIPages = {
                 sealId: 'seal_default' // Automatically assign to the main publisher's seal
             };
 
-            Game.company.characters.push(newCharacter);
+            (window.ComicoAddCharacter ? ComicoAddCharacter(newCharacter) : Game.company.characters.push(newCharacter));
             Game.log(`📜 O personagem "${newCharacter.name}" (${newCharacter.archetype} - ${newCharacter.power}) foi criado por ${Game.company.director}.`);
             
             UI.closeModal();
@@ -2475,7 +2470,7 @@ const UIPages = {
                 sealId: 'seal_default' // Automatically assign to the main publisher's seal
             };
 
-            Game.company.characters.push(newCharacter);
+            (window.ComicoAddCharacter ? ComicoAddCharacter(newCharacter) : Game.company.characters.push(newCharacter));
             Game.log(`📜 O funcionário ${employee.name} criou o personagem "${newCharacter.name}".`);
             
             UI.closeModal();
@@ -2511,7 +2506,7 @@ const UIPages = {
             sealId: 'seal_default' // Automatically assign to the main publisher's seal
         };
 
-        Game.company.characters.push(newCharacter);
+        (window.ComicoAddCharacter ? ComicoAddCharacter(newCharacter) : Game.company.characters.push(newCharacter));
         Game.log(`🎲 ${randomEmp.name} teve uma ideia inspirada e criou o personagem "${newCharacter.name}" (${newCharacter.archetype} - ${newCharacter.power}).`);
 
         UI.refresh();
@@ -2958,7 +2953,7 @@ const UIPages = {
         const series = Game.company.ongoingSeries.find(s => s.id === seriesId);
         if (!series) return;
 
-        let studioOptions = ``;
+        let studioOptions = `<option value="unassigned" ${series.studioId === 'unassigned' ? 'selected' : ''}>Funcionários Não Alocados</option>`;
         Game.company.creativeStudios.forEach(studio => {
             studioOptions += `<option value="${studio.id}" ${studio.id === series.studioId ? 'selected' : ''}>${studio.name}</option>`;
         });
@@ -3020,7 +3015,7 @@ const UIPages = {
         const leaderAssignBtn = document.getElementById("btnLeaderAssignChangeTeam");
 
         const populateStaff = (studioId) => {
-            const employees = CreativeStudioManager.getEmployeesForStudio(studioId); // This line is correct
+            const employees = studioId === 'unassigned' ? Game.company.employees : CreativeStudioManager.getEmployeesForStudio(studioId);
             const options = employees.map(emp => `<option value="${emp.id}">${emp.name} (${UIPages.getEmployeeTitle(emp)})</option>`).join('');
             const optionalOptions = `<option value="">Nenhum</option>` + options;
             
@@ -3317,7 +3312,7 @@ const UIPages = {
             </div>
         `;
 
-        UI.openModal("Comissionar Série Externa", modalHtml);
+        UI.openModal("Encomendar Série Externa", modalHtml);
 
         document.getElementById("btnConfirmCommission").onclick = () => {
             const character = document.getElementById("selectCommissionChar").value;
