@@ -1,0 +1,60 @@
+/* CÔMICO 5.2 — dados do jogo (escrito do zero) */
+const DATA = {
+  genres: [
+    { id:'super',   name:'Super-Herói',       icon:'💥' },
+    { id:'fantasy', name:'Fantasia',          icon:'🐉' },
+    { id:'scifi',   name:'Ficção Científica', icon:'🚀' },
+    { id:'noir',    name:'Noir',              icon:'🕵️' },
+    { id:'indie',   name:'Indie',             icon:'🎨' },
+  ],
+  archetypes: ['Super-Herói','Detetive Noir','Fantasia Medieval','Ficção Científica','Anti-Herói','Aventureiro','Místico','Vigilante'],
+  powers: ['Super Força','Voo','Telepatia','Invisibilidade','Rajada de Energia','Super Velocidade','Fator de Cura','Necromancia','Gênio Tecnológico','Magia Antiga','Controle do Tempo','Artes Marciais'],
+  formats: [
+    { id:'revista', name:'Revista',        price:6.99,  cost:1.80, demand:1.00, prod:1.0, conv:0.13, desc:'O clássico de banca. Equilíbrio total.' },
+    { id:'manga',   name:'Mangá',          price:14.99, cost:4.00, demand:0.48, prod:1.7, conv:0.11, desc:'Tankobon de livraria. Menos leitores, mais margem.' },
+    { id:'gn',      name:'Graphic Novel',  price:34.99, cost:9.50, demand:0.20, prod:3.0, conv:0.10, desc:'Volume de luxo. Poucos e fiéis, prestígio alto.' },
+    { id:'tira',    name:'Tira de Jornal', price:1.25,  cost:0.20, demand:3.60, prod:0.35,conv:0.20, desc:'Barata e massiva. Ótima pra fazer fã, fraca de caixa.' },
+    { id:'web',     name:'Webcomic',       price:0,     cost:0,    demand:1.90, prod:0.7, conv:0.20, desc:'Grátis online. Receita de anúncio, teto de leitores.' },
+  ],
+  periods: [
+    { id:'daily',   name:'Diária',    days:1,   demand:0.20, prodDays:1 },
+    { id:'weekly',  name:'Semanal',   days:7,   demand:0.42, prodDays:4 },
+    { id:'monthly', name:'Mensal',    days:31,  demand:1.00, prodDays:10 },
+    { id:'semi',    name:'Semestral', days:182, demand:2.90, prodDays:45 },
+  ],
+  sedes: [
+    { name:'Seu quarto',        cost:0,      upkeep:0,    series:2, team:4,  prestige:0,  desc:'Prancheta, computador e pilhas de papel.' },
+    { name:'Garagem da família',cost:6000,   upkeep:300,  series:3, team:6,  prestige:8,  desc:'Espaço pra respirar e guardar caixas.' },
+    { name:'Sala comercial',    cost:18000,  upkeep:800,  series:3, team:9,  prestige:18, desc:'Endereço de verdade. A banca leva a sério.' },
+    { name:'Estúdio próprio',   cost:45000,  upkeep:1800, series:4, team:13, prestige:32, desc:'Auditório, arquivo e café decente.' },
+    { name:'Prédio da editora', cost:110000, upkeep:3800, series:5, team:18, prestige:50, desc:'Seu nome na fachada.' },
+    { name:'Torre Cômico',      cost:260000, upkeep:7500, series:6, team:25, prestige:72, desc:'O topo da cidade. Literalmente.' },
+  ],
+  roles: [
+    { id:'writer',  name:'Roteirista', icon:'✍️' },
+    { id:'artist',  name:'Desenhista', icon:'🎨' },
+    { id:'colorist',name:'Colorista',  icon:'🖌️' },
+    { id:'editor',  name:'Editor',     icon:'📋' },
+    { id:'social',  name:'Social Media',icon:'📱' },
+  ],
+  firstNames: ['Marina','Lucas','Cecília','Rafael','Beatriz','Thiago','Juliana','Pedro','Camila','Bruno','Larissa','Felipe','Aline','Gustavo','Renata','Diego','Fernanda','Caio','Mariana','Vinícius','Paula','André','Carla','Rodrigo','Tatiane','Leandro','Bianca','Fábio','Débora','Hugo'],
+  lastNames: ['Santos','Rocha','Pires','Almeida','Costa','Ferreira','Oliveira','Nascimento','Lima','Araújo','Ribeiro','Carvalho','Gomes','Martins','Barbosa','Freitas','Pinto','Cavalcanti','Monteiro','Cardoso'],
+  heroFirst: {
+    super:['Capitão','Capitã','Super','Mulher','Homem','Guardião','Guardiã','Sentinela','Titã','Falcão','Pantera','Fênix','Raio','Trovão','Escudo','Vigilante'],
+    fantasy:['Cavaleiro','Maga','Mago','Rainha','Rei','Druida','Bárbara','Elfa','Templário','Bruxa','Paladina','Ranger'],
+    scifi:['Comandante','Nova','Quantum','Nebula','Astro','Pulsar','Ômega','Vector','Eclipse','Prisma','Órbita','Cyborg'],
+    noir:['Detetive','Sombra','Corvo','Inspetora','Inspetor','Olho','Fantasma','Silêncio','Bala','Máscara'],
+    indie:['Garota','Garoto','Dona','Seu','Menina','Menino','Tia','Vovó'],
+  },
+  heroLast: ['Solar','Lunar','Escarlate','Negro','Negra','Dourado','Prateada','Cósmico','Urbano','Fantasma','Estelar','Arcano','Glacial','Flamejante','Silencioso','Invencível','Abissal','Celestial','Mecânico','Quântico','da Aurora','do Beco','das Marés','do Cerrado'],
+  titleTemplates: ['{h}: Origem','As Aventuras de {h}','{h} Contra o Mundo','{h}','Crônicas de {h}','{h}: Ano Um','O Retorno de {h}','{h} Sem Medo'],
+  rivals: [
+    { name:'Rocket Age Press', color:'#e63946', title:'Capitão Cometa' },
+    { name:'Modern Age Works', color:'#4361ee', title:'Dama de Aço' },
+    { name:'Sakura Comics',    color:'#f72585', title:'Ronin Elétrico' },
+    { name:'Noir & Filhos',    color:'#6c757d', title:'O Último Detetive' },
+    { name:'Pindorama HQ',     color:'#2a9d8f', title:'Curupira Urbano' },
+  ],
+  callouts: ['NOVO VILÃO!','SAGA IMPERDÍVEL!','EDIÇÃO HISTÓRICA!','O RETORNO!','SEM VOLTA!','CHOQUE NAS BANCAS!','O FIM COMEÇA!','SEGREDO REVELADO!','BATALHA FINAL?','NOVA ERA!'],
+};
+if (typeof module !== 'undefined') module.exports = DATA;
